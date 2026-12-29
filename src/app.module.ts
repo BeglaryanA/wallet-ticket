@@ -4,6 +4,7 @@ import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { AppResolver } from './app.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { AccountModule } from './account/account.module.ts';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
+    AccountModule,
     PrismaModule,
   ],
   providers: [AppResolver],
